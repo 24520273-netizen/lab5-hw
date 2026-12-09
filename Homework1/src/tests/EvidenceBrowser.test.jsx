@@ -3,7 +3,8 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import '@testing-library/jest-dom/vitest'
-import { AppProvider, useAppDispatch } from '../context/AppProvider.jsx'
+import { AppProvider } from '../context/AppProvider.jsx'
+import { useAppDispatch } from '../context/useAppContext.js'
 import EvidenceBrowser from '../components/EvidenceBrowser.jsx'
 
 afterEach(cleanup)
@@ -122,3 +123,4 @@ describe('EvidenceBrowser', () => {
     expect(screen.getByText('Himass - Updated')).toBeInTheDocument()
   })
 })
+

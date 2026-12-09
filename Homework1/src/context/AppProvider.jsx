@@ -1,8 +1,6 @@
-﻿import { createContext, useContext, useReducer } from 'react'
+﻿import { useReducer } from 'react'
 import { appReducer, initialState } from './appReducer.js'
-
-export const AppStateContext = createContext(null)
-export const AppDispatchContext = createContext(null)
+import { AppStateContext, AppDispatchContext } from './AppContexts.js'
 
 export function AppProvider({ children }) {
   const [state, dispatch] = useReducer(appReducer, initialState)
@@ -14,24 +12,4 @@ export function AppProvider({ children }) {
       </AppStateContext.Provider>
     </AppDispatchContext.Provider>
   )
-}
-
-export function useAppState() {
-  const state = useContext(AppStateContext)
-
-  if (state === null) {
-    throw new Error('useAppState must be used within AppProvider')
-  }
-
-  return state
-}
-
-export function useAppDispatch() {
-  const dispatch = useContext(AppDispatchContext)
-
-  if (dispatch === null) {
-    throw new Error('useAppDispatch must be used within AppProvider')
-  }
-
-  return dispatch
 }

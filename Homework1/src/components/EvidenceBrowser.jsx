@@ -1,5 +1,5 @@
 ﻿import { useMemo } from 'react'
-import { useAppState, useAppDispatch } from '../context/AppProvider.jsx'
+import { useAppState, useAppDispatch } from '../context/useAppContext.js'
 import { filterReels } from '../utils/filterReels.js'
 import ReelCard from './ReelCard.jsx'
 
@@ -106,5 +106,6 @@ export default function EvidenceBrowser() {
     </main>
   )
 }
+
 
 

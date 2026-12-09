@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "server": "node server/index.js"
+    "server": "node server/index.js",
+    "seed": "node server/scripts/seed.js"
   },
   "dependencies": {
     "dotenv": "^18.0.10",

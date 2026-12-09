@@ -9,7 +9,7 @@
 | 05 | Vertical reels | Scroll snapping and observer lifecycle | Done |
 | 06 | Telemetry HUD | Correct FPS boundaries and reduced motion | Done |
 | 07 | Database models | Valid schemas and compound unique index | Pending |
-| 08 | Evidence API | GET endpoint and documented seed data | Pending |
+| 08 | Evidence API | GET endpoint and documented seed data | Done |
 | 09 | Endorsements | Atomic increment and duplicate protection | Pending |
 | 10 | Concurrency testing | Concurrent requests and consistency | Pending |
 | 11 | Full-stack integration | Real API, accessible and responsive UI | Pending |
@@ -32,6 +32,7 @@
 
 
 - 03: feat: implement pure reducer and split context
+
 
 
 

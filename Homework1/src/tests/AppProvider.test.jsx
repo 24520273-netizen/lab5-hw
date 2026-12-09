@@ -3,11 +3,8 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import '@testing-library/jest-dom/vitest'
-import {
-  AppProvider,
-  useAppState,
-  useAppDispatch,
-} from '../context/AppProvider.jsx'
+import { AppProvider } from '../context/AppProvider.jsx'
+import { useAppState, useAppDispatch } from '../context/useAppContext.js'
 
 afterEach(cleanup)
 
@@ -97,3 +94,4 @@ describe('AppProvider', () => {
     expect(dispatchRenders).toBe(initialRenders)
   })
 })
+
