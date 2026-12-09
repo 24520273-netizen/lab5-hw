@@ -1,40 +1,24 @@
 ﻿# Test Evidence
 
-## Step 10 - Concurrency and Database Consistency
+## Final Verification
 
-Verification date: 2026-12-09 22:31:32
+The following files contain command output from actual verification:
 
-Environment:
-- Express 5
-- Mongoose 8
-- MongoDB replica set lab5rs
-- Dedicated test database lab5_hw1_test
-- Supertest and Vitest
+- docs/evidence/final-tests.txt
+- docs/evidence/final-lint.txt
+- docs/evidence/final-build.txt
+- docs/evidence/step10-concurrency.txt
 
-## Verified Scenarios
+## Lighthouse
 
-1. Twenty simultaneous requests from one voter.
-2. Twenty simultaneous requests from different voters.
-3. One voter endorsing separate reels.
-4. Duplicate protection across PATCH and POST.
-5. Endorsement counter equals signature count.
+- docs/evidence/lighthouse-mobile.report.json
+- docs/evidence/lighthouse-mobile.report.html
+- docs/evidence/lighthouse-desktop.report.json
+- docs/evidence/lighthouse-desktop.report.html
 
-## Evidence
-
-See docs/evidence/step10-concurrency.txt
-
-The test log records actual assertions and results.
-
-## Commands
-
-npm.cmd test -- server/tests/concurrency.test.js
-npm.cmd test
-npm.cmd run lint
-npm.cmd run build
+See PERFORMANCE_RESULTS.md for measured scores.
 
 ## Limitations
 
-- Local single-node replica set.
-- Anonymous demo identity, not real authentication.
-- Production load and performance are not established
-  by these integration tests.
+Lighthouse does not verify continuous 60fps playback.
+Synthetic telemetry is not actual tournament evidence.

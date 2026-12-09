@@ -1,7 +1,7 @@
 ﻿// @vitest-environment jsdom
 
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import '@testing-library/jest-dom/vitest'
 import { AppProvider } from '../context/AppProvider.jsx'
 import { appReducer, initialState } from '../context/appReducer.js'
