@@ -272,3 +272,136 @@
     scroll-behavior: auto;
   }
 }
+
+.telemetry-hud {
+  position: absolute;
+  z-index: 2;
+  top: 16px;
+  left: 16px;
+  width: min(300px, calc(100% - 32px));
+  padding: 16px;
+  border: 1px solid #64748b;
+  border-radius: 12px;
+  background: rgba(8, 18, 34, 0.94);
+  color: #f8fafc;
+  font-variant-numeric: tabular-nums;
+}
+
+.telemetry-title {
+  margin: 0 0 12px;
+  color: #a5f3fc;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.fps-status {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.fps-status--nominal {
+  background: #14532d;
+  color: #dcfce7;
+}
+
+.fps-status--marginal {
+  background: #78350f;
+  color: #fef3c7;
+}
+
+.fps-status--desync {
+  background: #7f1d1d;
+  color: #fee2e2;
+}
+
+.fps-status--unavailable {
+  background: #334155;
+  color: #f8fafc;
+}
+
+.telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0 0;
+}
+
+.telemetry-grid div {
+  min-width: 0;
+}
+
+.telemetry-grid dt {
+  color: #cbd5e1;
+  font-size: 11px;
+}
+
+.telemetry-grid dd {
+  margin: 4px 0 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.telemetry-disclaimer {
+  margin: 16px 0 0;
+  color: #cbd5e1;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.marquee-window {
+  overflow: hidden;
+  margin-bottom: 24px;
+  padding: 12px 0;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  background: #12334a;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 20s linear infinite;
+}
+
+.marquee-copy {
+  flex: 0 0 auto;
+  padding-right: 24px;
+  color: #e2f7ff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (max-width: 600px) {
+  .telemetry-hud {
+    top: 10px;
+    left: 10px;
+    width: min(260px, calc(100% - 20px));
+    padding: 12px;
+  }
+
+  .telemetry-grid dd {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}

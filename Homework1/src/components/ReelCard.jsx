@@ -1,4 +1,5 @@
 ﻿import { useCallback, useEffect, useRef, useState } from 'react'
+import RecoilTelemetryHud from './RecoilTelemetryHud.jsx'
 
 export default function ReelCard({ reel }) {
   const videoRef = useRef(null)
@@ -91,6 +92,18 @@ export default function ReelCard({ reel }) {
 
   return (
     <article className="reel-card">
+      {Number.isFinite(reel.fps) &&
+        Number.isFinite(reel.verticalRecoilDeg) &&
+        Number.isFinite(reel.syncOffsetMs) && (
+          <RecoilTelemetryHud
+            telemetry={{
+              fps: reel.fps,
+              verticalRecoilDeg: reel.verticalRecoilDeg,
+              syncOffsetMs: reel.syncOffsetMs,
+            }}
+            zone={reel.zone ?? 'GLOBAL'}
+          />
+        )}
       <div className="reel-media">
         {reel.videoUrl ? (
           <video
@@ -141,3 +154,4 @@ export default function ReelCard({ reel }) {
     </article>
   )
 }
+

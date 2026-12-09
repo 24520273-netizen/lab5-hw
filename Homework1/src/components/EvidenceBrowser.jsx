@@ -28,6 +28,17 @@ export default function EvidenceBrowser() {
         </p>
       </header>
 
+      <div className="marquee-window" role="note" aria-label="Archive notice">
+        <div className="marquee-track">
+          <span className="marquee-copy">
+            TELEMETRY ARCHIVE • VERIFY SOURCES • DATA IS NOT PROOF OF MISCONDUCT •
+          </span>
+          <span className="marquee-copy" aria-hidden="true">
+            TELEMETRY ARCHIVE • VERIFY SOURCES • DATA IS NOT PROOF OF MISCONDUCT •
+          </span>
+        </div>
+      </div>
+
       <section className="filters-panel" aria-label="Evidence filters">
         <div className="filter-field">
           <label htmlFor="player-filter">Player</label>
@@ -95,4 +106,5 @@ export default function EvidenceBrowser() {
     </main>
   )
 }
+
 
