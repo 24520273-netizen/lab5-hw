@@ -6,7 +6,7 @@
 | 02 | Rules and contracts | Engineering rules and acceptance contracts | Done |
 | 03 | State architecture | Pure reducer and split contexts | Done |
 | 04 | Evidence filtering | Combined player and stage filters | Done |
-| 05 | Vertical reels | Scroll snapping and observer lifecycle | Pending |
+| 05 | Vertical reels | Scroll snapping and observer lifecycle | Done |
 | 06 | Telemetry HUD | Correct FPS boundaries and reduced motion | Pending |
 | 07 | Database models | Valid schemas and compound unique index | Pending |
 | 08 | Evidence API | GET endpoint and documented seed data | Pending |
@@ -32,4 +32,5 @@
 
 
 - 03: feat: implement pure reducer and split context
+
 

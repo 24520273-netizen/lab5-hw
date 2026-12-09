@@ -1,6 +1,7 @@
 ﻿import { useMemo } from 'react'
 import { useAppState, useAppDispatch } from '../context/AppProvider.jsx'
 import { filterReels } from '../utils/filterReels.js'
+import ReelCard from './ReelCard.jsx'
 
 export default function EvidenceBrowser() {
   const { reels, playerFilter, stageFilter } = useAppState()
@@ -84,20 +85,9 @@ export default function EvidenceBrowser() {
             </p>
           </div>
         ) : (
-          <div className="reel-grid">
+          <div className="reels-feed" aria-label="Vertical reels feed">
             {visibleReels.map((reel) => (
-              <article className="evidence-card" key={reel._id}>
-                <div className="evidence-preview" aria-hidden="true">
-                  <span>VIDEO ARCHIVE</span>
-                </div>
-                <div className="evidence-details">
-                  <p className="reel-meta">
-                    {reel.player} / {reel.tournamentStage}
-                  </p>
-                  <h3>{reel.title}</h3>
-                  <p className="reel-note">Telemetry metadata pending verification</p>
-                </div>
-              </article>
+              <ReelCard key={reel._id} reel={reel} />
             ))}
           </div>
         )}
@@ -105,3 +95,4 @@ export default function EvidenceBrowser() {
     </main>
   )
 }
+
