@@ -4,11 +4,20 @@ import { filterReels } from '../utils/filterReels.js'
 import ReelCard from './ReelCard.jsx'
 
 export default function EvidenceBrowser() {
-  const { reels, playerFilter, stageFilter } = useAppState()
+  const {
+    reels,
+    playerFilter,
+    stageFilter,
+    loading,
+    error,
+  } = useAppState()
+
   const dispatch = useAppDispatch()
 
   const stages = useMemo(
-    () => [...new Set(reels.map((reel) => reel.tournamentStage).filter(Boolean))].sort(),
+    () => [...new Set(
+      reels.map((reel) => reel.tournamentStage).filter(Boolean)
+    )].sort(),
     [reels]
   )
 
@@ -17,14 +26,21 @@ export default function EvidenceBrowser() {
     [reels, playerFilter, stageFilter]
   )
 
+  function handleEndorsed(updatedReel) {
+    dispatch({
+      type: 'UPDATE_REEL',
+      payload: updatedReel,
+    })
+  }
+
   return (
-    <main className="reels-shell">
+    <main id="main-content" className="reels-shell">
       <header className="page-header">
         <span className="eyebrow">TELEMETRY ARCHIVE / HW01</span>
         <h1>Telemetry Reels Archive</h1>
         <p>Explore clips by player and tournament stage.</p>
         <p className="disclaimer">
-          Telemetry requires independent verification before drawing conclusions.
+          Demo telemetry is synthetic and is not evidence of misconduct.
         </p>
       </header>
 
@@ -68,13 +84,19 @@ export default function EvidenceBrowser() {
           >
             <option value="all">All stages</option>
             {stages.map((stage) => (
-              <option key={stage} value={stage}>{stage}</option>
+              <option key={stage} value={stage}>
+                {stage}
+              </option>
             ))}
           </select>
         </div>
       </section>
 
-      <section className="results-section" aria-label="Evidence results">
+      <section
+        id="evidence-results"
+        className="results-section"
+        aria-label="Evidence results"
+      >
         <div className="results-heading">
           <h2>Evidence Collection</h2>
           <p aria-live="polite">
@@ -82,7 +104,16 @@ export default function EvidenceBrowser() {
           </p>
         </div>
 
-        {visibleReels.length === 0 ? (
+        {loading ? (
+          <div className="empty-state" role="status">
+            <h3>Loading evidence...</h3>
+          </div>
+        ) : error ? (
+          <div className="empty-state" role="alert">
+            <h3>Unable to load evidence.</h3>
+            <p>{error}</p>
+          </div>
+        ) : visibleReels.length === 0 ? (
           <div className="empty-state" role="status">
             <h3>
               {reels.length === 0
@@ -98,7 +129,11 @@ export default function EvidenceBrowser() {
         ) : (
           <div className="reels-feed" aria-label="Vertical reels feed">
             {visibleReels.map((reel) => (
-              <ReelCard key={reel._id} reel={reel} />
+              <ReelCard
+                key={reel._id}
+                reel={reel}
+                onEndorsed={handleEndorsed}
+              />
             ))}
           </div>
         )}
@@ -106,6 +141,3 @@ export default function EvidenceBrowser() {
     </main>
   )
 }
-
-
-

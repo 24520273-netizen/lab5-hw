@@ -1,7 +1,8 @@
 ﻿import { useCallback, useEffect, useRef, useState } from 'react'
 import RecoilTelemetryHud from './RecoilTelemetryHud.jsx'
+import EndorseButton from './EndorseButton.jsx'
 
-export default function ReelCard({ reel }) {
+export default function ReelCard({ reel, onEndorsed }) {
   const videoRef = useRef(null)
   const shouldPlayRef = useRef(false)
   const manualPauseRef = useRef(false)
@@ -145,6 +146,10 @@ export default function ReelCard({ reel }) {
           </button>
         )}
 
+        {reel._id && (
+          <EndorseButton reel={reel} onEndorsed={onEndorsed} />
+        )}
+
         {autoplayBlocked && (
           <p role="status" className="playback-message">
             Autoplay blocked. Use Play to start.
@@ -154,4 +159,5 @@ export default function ReelCard({ reel }) {
     </article>
   )
 }
+
 

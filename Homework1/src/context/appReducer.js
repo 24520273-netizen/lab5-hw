@@ -17,6 +17,16 @@ export function appReducer(state, action) {
     case 'SET_REELS':
       return { ...state, reels: action.payload }
 
+    case 'UPDATE_REEL':
+      return {
+        ...state,
+        reels: state.reels.map((reel) =>
+          reel._id === action.payload._id
+            ? { ...reel, ...action.payload }
+            : reel
+        ),
+      }
+
     case 'SET_LOADING':
       return { ...state, loading: action.payload }
 
@@ -27,3 +37,4 @@ export function appReducer(state, action) {
       return state
   }
 }
+
