@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { getReadOnlyCopilotReply } from '../agent/copilotEngine.js'
 
 export default function ChatCopilot() {
@@ -105,6 +105,16 @@ export default function ChatCopilot() {
           </div>
         ))}
       </div>
+
+      <p
+        role="status"
+        aria-label="Query status"
+        className="copilot-status"
+      >
+        {busy
+          ? 'Retrieving evidence...'
+          : 'Ready for read-only requests.'}
+      </p>
 
       <form onSubmit={handleSubmit} className="copilot-form">
         <label htmlFor="copilot-question">

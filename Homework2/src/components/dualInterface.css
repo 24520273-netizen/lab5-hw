@@ -170,3 +170,15 @@
     grid-template-columns: 1fr;
   }
 }
+
+.dual-interface :is(a, button, textarea):focus-visible {
+  outline: 3px solid #ffe08a;
+  outline-offset: 3px;
+}
+
+.copilot-status {
+  margin: 0 0 0.8rem;
+  color: #dce8fa;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
