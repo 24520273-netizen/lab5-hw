@@ -1,3 +1,5 @@
+import cors from 'cors'
+import chatRoutes from './routes/chatRoutes.js'
 import verifyFirebaseToken from './middleware/verifyFirebaseToken.js'
 import express from 'express'
 
@@ -24,4 +26,24 @@ app.get('/api/v2/auth/me', verifyFirebaseToken, (req, res) => {
   })
 })
 
+app.use('/api/v2', cors({ origin: 'http://localhost:5173' }))
+app.use('/api/v2', chatRoutes)
+
+app.use((error, req, res, next) => {
+  void req
+
+  if (res.headersSent) {
+    return next(error)
+  }
+
+  if (error.name === 'ValidationError') {
+    return res.status(400).json({
+      error: 'Invalid message data',
+    })
+  }
+
+  return res.status(500).json({
+    error: 'Internal server error',
+  })
+})
 export default app
