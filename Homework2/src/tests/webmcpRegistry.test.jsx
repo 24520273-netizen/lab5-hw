@@ -1,4 +1,4 @@
-﻿import { StrictMode } from 'react'
+import { StrictMode } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, render, screen, waitFor } from '@testing-library/react'
 import '@testing-library/jest-dom/vitest'
@@ -59,17 +59,17 @@ describe('WebMCP tool contracts', () => {
     }
   })
 
-  it('blocks appeal mutation until consent is implemented', async () => {
+  it('blocks appeal mutation when consent is unavailable', async () => {
     const appeal = createWebMcpTools()[2]
 
     const response = await appeal.execute({
       reelId: '66f000000000000000000001',
-      verifiedData: { summary: 'Synthetic test' },
+      verifiedData: { summary: 'Synthetic test', sources: [] },
     })
 
     expect(JSON.parse(response)).toMatchObject({
       ok: false,
-      status: 'consent_not_implemented',
+      status: 'consent_unavailable',
     })
   })
 

@@ -130,3 +130,16 @@ https://developer.chrome.com/docs/ai/webmcp/updates
 
 Chrome WebMCP guidance:
 https://developer.chrome.com/docs/modern-web-guidance/guides/webmcp/webmcp
+
+## Step 08 Implementation Evidence
+
+- draftCommunityAppeal uses strict Zod input validation.
+- The consent request precedes every local staging mutation.
+- Only boolean true is accepted as an approval.
+- Rejected, canceled, unavailable and erroneous consent causes no staging.
+- A successful simulated approval stages an in-memory draft.
+- The native Chrome execution path fails closed because the
+  browser does not provide requestUserInteraction.
+- Native approval is not verified and must not be claimed.
+- Full details: docs/CONSENT_POLICY.md.
+- Automated tests: src/tests/appealTool.test.js.

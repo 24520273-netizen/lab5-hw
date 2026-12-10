@@ -1,3 +1,4 @@
+import { executeAppealDraft } from './appealTool.js'
 import { executeTimelineComparison } from './timelineTool.js'
 import { executeTelemetryQuery } from './telemetryTool.js'
 const reelIdSchema = {
@@ -32,31 +33,13 @@ const appealInputSchema = {
         sources: {
           type: 'array',
           maxItems: 10,
-          items: { type: 'string', maxLength: 2048 },
+          items: { type: 'string', minLength: 1, maxLength: 2048 },
         },
       },
       required: ['summary', 'sources'],
     },
   },
   required: ['reelId', 'verifiedData'],
-}
-
-function pendingExecution(tool, status = 'not_implemented') {
-  return async (_input, { signal } = {}) => {
-    if (signal?.aborted) {
-      return JSON.stringify({
-        ok: false,
-        status: 'canceled',
-      })
-    }
-
-    return JSON.stringify({
-      ok: false,
-      tool,
-      status,
-      message: 'Tool execution is not enabled in Step 5.',
-    })
-  }
 }
 
 export function createWebMcpTools() {
@@ -87,12 +70,10 @@ export function createWebMcpTools() {
       inputSchema: appealInputSchema,
       annotations: {
         readOnlyHint: false,
+        consequentialHint: true,
         untrustedContentHint: true,
       },
-      execute: pendingExecution(
-        'draftCommunityAppeal',
-        'consent_not_implemented'
-      ),
+      execute: executeAppealDraft,
     },
   ]
 }
