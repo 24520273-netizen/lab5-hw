@@ -235,3 +235,29 @@ tests passed.
 
 Step 3.4 final verification must be recorded
 from actual test output before committing.
+
+## Step 4 - Google OAuth Popup Blocked
+
+### Observed Error
+
+The browser displayed Firebase Error (auth/popup-blocked)
+when the user attempted Google Sign-In.
+
+### Root Cause
+
+Chrome blocked the authentication popup for localhost.
+
+### Correction
+
+Allow pop-ups and redirects for http://localhost:5173
+in Chrome site settings.
+
+### Verification
+
+The user confirmed successful Google Sign-In and Sign-Out
+using the real Firebase project on localhost.
+
+### Prevention
+
+Verify browser popup permissions before diagnosing
+Firebase configuration or authentication code.

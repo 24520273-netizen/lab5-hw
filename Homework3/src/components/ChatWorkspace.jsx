@@ -1,4 +1,5 @@
-﻿import {
+﻿import AuthPanel from './AuthPanel.jsx'
+import {
   useAppState,
   useAppDispatch,
 } from '../context/AppContexts.js'
@@ -49,6 +50,10 @@ export default function ChatWorkspace() {
           A multi-room discussion workspace.
         </p>
       </header>
+
+      <div className="chat-auth-container">
+        <AuthPanel />
+      </div>
 
       <div className="chat-layout">
         <aside className="chat-sidebar">
@@ -129,7 +134,7 @@ export default function ChatWorkspace() {
 
           <footer className="chat-footer">
             <p>
-              Authentication and live messaging
+              Real-time messaging
               will be enabled in later steps.
             </p>
             <p className="chat-disclaimer">

@@ -180,3 +180,58 @@
     padding-top: 20px;
   }
 }
+
+.chat-auth-container {
+  margin-bottom: 20px;
+}
+
+.auth-panel {
+  padding: 16px 20px;
+  border: 1px solid #334155;
+  border-radius: 14px;
+  background: #111827;
+  color: #e5e7eb;
+}
+
+.auth-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.auth-user {
+  margin: 0;
+}
+
+.auth-button {
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid #60a5fa;
+  border-radius: 10px;
+  background: #1e40af;
+  color: #ffffff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.auth-button:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.auth-button:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+.auth-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.auth-error {
+  margin: 12px 0 0;
+  color: #fca5a5;
+  overflow-wrap: anywhere;
+}

@@ -11,7 +11,7 @@ Multi-Room Real-Time Chat & Production Deploy.
 | 01 | Workspace initialization | React, Express, testing, Git | Done | chore: initialize real-time chat workspace |
 | 02 | Architecture and documentation | Rules, contracts, task tracking, audit | Done | docs: define chat contracts and project rules |
 | 03 | React state architecture | Pure reducer, split contexts, room shell | Done | feat: implement split context and room state |
-| 04 | Firebase authentication | Google sign-in, sign-out, auth state | Not started | feat: implement modular firebase authentication |
+| 04 | Firebase authentication | Google sign-in, sign-out, auth state | Done | feat: implement modular firebase authentication |
 | 05 | Firebase backend guard | Token verification and 401 responses | Not started | feat: add firebase token verification middleware |
 | 06 | MongoDB and REST API | Message model, persistence, routes | Not started | feat: implement message persistence and chat api |
 | 07 | Change Streams and Pusher | Insert monitoring, broadcast, recovery | Not started | feat: implement change stream message broadcasting |
