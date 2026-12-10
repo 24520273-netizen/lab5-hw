@@ -1,7 +1,9 @@
 ﻿import { detectWebMcpSupport } from './agent/webmcpCompatibility.js'
+import AppProvider from './context/AppProvider.jsx'
+import EvidencePreview from './components/EvidencePreview.jsx'
 import './App.css'
 
-export default function App() {
+function AppContent() {
   const webmcp = detectWebMcpSupport()
 
   return (
@@ -25,11 +27,21 @@ export default function App() {
           </p>
         </section>
 
+        <EvidencePreview />
+
         <p className="footnote">
-          Telemetry queries, ban timeline comparison and community
-          appeal drafting will be implemented in subsequent steps.
+          Telemetry queries, ban timeline comparison and community appeal
+          drafting will be implemented in subsequent steps.
         </p>
       </div>
     </main>
+  )
+}
+
+export default function App() {
+  return (
+    <AppProvider>
+      <AppContent />
+    </AppProvider>
   )
 }
