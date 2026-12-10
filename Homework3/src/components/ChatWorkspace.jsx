@@ -90,7 +90,13 @@ export default function ChatWorkspace() {
   }, [roomId, signedInUserId, dispatch])
 
   function handleRoomChange(nextRoomId) {
-    if (nextRoomId === roomId) return
+  if (nextRoomId === roomId) {
+    dispatch({
+      type: 'SET_DRAWER_OPEN',
+      open: false,
+    })
+    return
+  }
 
     setDraft('')
     setChatError(null)
@@ -167,10 +173,30 @@ export default function ChatWorkspace() {
       </div>
 
       <div className="chat-layout">
-        <aside className="chat-sidebar">
-          <h2>Chat Rooms</h2>
+       <aside className="chat-sidebar">
+  <h2>Chat Rooms</h2>
 
-          <nav aria-label="Chat rooms">
+  <button
+    type="button"
+    className="room-drawer-toggle"
+    aria-label="Toggle chat rooms"
+    aria-controls="chat-room-navigation"
+    aria-expanded={state.drawerOpen}
+    onClick={() =>
+      dispatch({
+        type: 'SET_DRAWER_OPEN',
+        open: !state.drawerOpen,
+      })
+    }
+  >
+    {state.drawerOpen ? 'Hide Rooms' : 'Show Rooms'}
+  </button>
+
+  <nav
+    id="chat-room-navigation"
+    aria-label="Chat rooms"
+    data-open={state.drawerOpen}
+  >
             {ROOMS.map((room) => (
               <button
                 key={room.id}

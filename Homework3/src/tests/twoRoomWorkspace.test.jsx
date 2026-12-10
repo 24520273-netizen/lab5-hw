@@ -107,4 +107,30 @@ describe('Step 3 - Two-room chat workspace', () => {
       )
     ).toBeInTheDocument()
   })
+  it('toggles the room drawer accessibly', () => {
+  render(<App />)
+
+  const toggle = screen.getByRole('button', {
+    name: 'Toggle chat rooms',
+  })
+
+  const navigation = screen.getByRole('navigation', {
+    name: 'Chat rooms',
+  })
+
+  expect(navigation).toHaveAttribute('id')
+  expect(toggle).toHaveAttribute(
+    'aria-controls',
+    navigation.id
+  )
+  expect(toggle).toHaveAttribute('aria-expanded', 'false')
+
+  fireEvent.click(toggle)
+
+  expect(toggle).toHaveAttribute('aria-expanded', 'true')
+
+  fireEvent.click(toggle)
+
+  expect(toggle).toHaveAttribute('aria-expanded', 'false')
+})
 })

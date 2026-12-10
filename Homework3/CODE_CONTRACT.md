@@ -1,4 +1,4 @@
-﻿# Homework 3 - Code Contract
+# Homework 3 - Code Contract
 
 ## 1. Project Scope
 
@@ -253,7 +253,7 @@ deployment assumption for this homework.
 
 Required file:
 
-src/hooks/useRealtimeRoom.js
+src/hooks/useRoomRealtime.js
 
 Use:
 
@@ -274,15 +274,15 @@ APPEND_MESSAGE
 
 Effect dependencies:
 
-[roomId, dispatch]
+[roomId, enabled]
 
 Do not include messages in the dependency array.
 
 Cleanup obligations:
 
-- channel.unbind_all()
-- pusher.unsubscribe(channelName)
-- pusher.disconnect()
+- channel.unbind('new-message', handleMessage)
+- client.unsubscribe(channelName)
+- Keep the singleton Pusher client alive across room changes.
 
 Maintain one active WebSocket connection per client
 through 20+ consecutive messages.
@@ -317,9 +317,9 @@ src/styles/ChatWorkspace.css
 Use CSS Container Queries:
 
 container-type: inline-size;
-container-name: chatWorkspace;
+container-name: chat-workspace;
 
-@container chatWorkspace (max-width: 600px)
+@container chat-workspace (max-width: 600px)
 
 Desktop:
 - Multi-column workspace.

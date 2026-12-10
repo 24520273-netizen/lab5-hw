@@ -286,12 +286,36 @@
 }
 
 /* Responsive layout based on container width */
+.room-drawer-toggle {
+  display: none;
+  min-height: 44px;
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #60a5fa;
+  border-radius: 10px;
+  background: #1e40af;
+  color: #ffffff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.room-drawer-toggle:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
 @container chat-workspace (max-width: 600px) {
   .chat-layout {
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
   }
+.room-drawer-toggle {
+  display: block;
+  margin-bottom: 12px;
+}
 
+.chat-sidebar nav[data-open="false"] {
+  display: none;
+}
   .chat-sidebar {
     padding: 16px;
   }

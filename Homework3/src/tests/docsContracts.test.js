@@ -55,7 +55,7 @@ describe('Step 2 documentation contracts', () => {
       'AppDispatchContext',
       'verifyFirebaseToken',
       'Message.watch',
-      'useRealtimeRoom',
+     'useRoomRealtime',
       'new-message',
       'Firebase',
       'Pusher',

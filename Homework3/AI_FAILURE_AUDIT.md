@@ -1,4 +1,4 @@
-﻿# AI Failure Audit - Homework 3
+# AI Failure Audit - Homework 3
 
 ## Purpose
 
@@ -175,7 +175,7 @@ Create:
 
 ### GREEN
 
-Pending execution.
+All five documentation contract tests passed (user-confirmed).
 
 ### Verification
 
@@ -290,3 +290,85 @@ Store its JSON credentials outside the repository.
 
 Never commit service-account JSON files,
 private keys, or Firebase ID tokens.
+## AIF-005 - MongoDB Atlas Connection Failure on Render
+
+### Original Context
+
+Homework 3 was deployed to Render with MongoDB Atlas
+as the production database.
+
+### Observed Error
+
+The backend encountered a MongooseServerSelectionError
+and could not connect to MongoDB Atlas.
+
+### Root Cause
+
+MongoDB Atlas Network Access did not allow the outbound
+IP addresses used by Render.
+
+### Correction
+
+Update MongoDB Atlas Network Access to permit
+the required Render outbound IP ranges.
+
+### Verification
+
+- Render successfully connected to MongoDB Atlas.
+- MongoDB Change Stream watcher was registered.
+- The backend reached Live status.
+- Production message sending and real-time delivery worked.
+
+### Prevention
+
+Verify database network access before deploying
+the backend to a new hosting provider.
+## AIF-006 - Vercel Production Build Failure
+
+### Original Context
+
+Homework 3 was deployed to Vercel using the
+Homework3 subdirectory of the Lab5-HW repository.
+
+### Observed Error
+
+The initial Vercel deployment attempts failed
+during the build process.
+
+The deployment also encountered configuration
+and dependency issues.
+
+### Root Cause
+
+The Vite configuration and required dependencies
+were not fully aligned with the production
+build environment.
+
+An older Git commit was also used during
+one of the deployment attempts.
+
+### Correction
+
+- Correct the Vite configuration.
+- Resolve missing dependencies.
+- Update and commit the corrected files.
+- Deploy the latest Git commit.
+- Verify the Vercel build configuration.
+
+### Verification
+
+- Commit 8276cdc was deployed successfully.
+- Vercel reported Ready / Production.
+- Google authentication worked on the live website.
+- Messages were saved successfully.
+- Real-time delivery worked across browser tabs.
+
+### Prevention
+
+Before deploying:
+
+- Run npm ci.
+- Run npm test.
+- Run npm run lint.
+- Run npm run build.
+- Verify the deployed Git commit.

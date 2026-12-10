@@ -1,4 +1,4 @@
-﻿# Homework 3 - Task Decomposition
+# Homework 3 - Task Decomposition
 
 ## Project
 
@@ -13,13 +13,13 @@ Multi-Room Real-Time Chat & Production Deploy.
 | 03 | React state architecture | Pure reducer, split contexts, room shell | Done | feat: implement split context and room state |
 | 04 | Firebase authentication | Google sign-in, sign-out, auth state | Done | feat: implement modular firebase authentication |
 | 05 | Firebase backend guard | Token verification and 401 responses | Done | feat: add firebase token verification middleware |
-| 06 | MongoDB and REST API | Message model, persistence, routes | Not started | feat: implement message persistence and chat api |
-| 07 | Change Streams and Pusher | Insert monitoring, broadcast, recovery | Not started | feat: implement change stream message broadcasting |
-| 08 | Realtime lifecycle | useRealtimeRoom, subscribe, cleanup | Not started | feat: implement leak-free realtime room hook |
-| 09 | Full-stack chat integration | History, room switching, deduplication | Not started | feat: integrate multi-room realtime messaging |
-| 10 | Responsive accessibility | Container Queries, drawer, WCAG | Not started | feat: add responsive and accessible chat workspace |
-| 11 | Verification and security | Stress tests, WebSocket, Lighthouse | Not started | test: verify realtime lifecycle and security |
-| 12 | Production submission | Deployment, screenshots, audit, docs | Not started | docs: finalize deployment and verification evidence |
+| 06 | MongoDB and REST API | Message model, persistence, routes | Done | feat: implement message persistence and chat api |
+| 07 | Change Streams and Pusher | Insert monitoring, broadcast, recovery | Done | feat: implement change stream message broadcasting |
+| 08 | Realtime lifecycle | useRoomRealtime, subscribe, cleanup | Done | feat: implement leak-free realtime room hook |
+| 09 | Full-stack chat integration | History, room switching, deduplication | Done | feat: integrate multi-room realtime messaging |
+| 10 | Responsive accessibility | Container Queries, drawer, WCAG | Done | feat: add responsive and accessible chat workspace |
+| 11 | Verification and security | Stress tests, WebSocket, Lighthouse | Done | test: verify realtime lifecycle and security |
+| 12 | Production submission | Deployment, screenshots, audit, docs | In progress | docs: finalize deployment and verification evidence |
 
 ## Core Acceptance Criteria
 
