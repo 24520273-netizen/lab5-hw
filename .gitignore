@@ -8,3 +8,5 @@ coverage/
 *.pem
 *.key
 .DS_Store
+*service-account*.json
+*serviceAccount*.json
