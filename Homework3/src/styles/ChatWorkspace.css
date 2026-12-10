@@ -1,4 +1,4 @@
-﻿#root {
+#root {
   width: 100%;
   max-width: none;
   margin: 0;
@@ -6,6 +6,8 @@
 }
 
 .chat-app {
+  container-type: inline-size;
+  container-name: chat-workspace;
   box-sizing: border-box;
   width: min(1120px, calc(100% - 32px));
   min-height: 100vh;
@@ -177,6 +179,8 @@
   }
 
   .chat-app {
+  container-type: inline-size;
+  container-name: chat-workspace;
     padding-top: 20px;
   }
 }
@@ -279,4 +283,25 @@
 .chat-composer button:focus-visible {
   outline: 3px solid #60a5fa;
   outline-offset: 2px;
+}
+
+/* Responsive layout based on container width */
+@container chat-workspace (max-width: 600px) {
+  .chat-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .chat-sidebar {
+    padding: 16px;
+  }
+
+  .room-header,
+  .room-messages {
+    padding: 16px;
+  }
+
+  .chat-footer {
+    padding: 16px;
+  }
 }

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import AuthPanel from './AuthPanel.jsx'
+import { formatMessageTime } from '../utils/messageTime.js'
 import {
   useAppState,
   useAppDispatch,
@@ -231,7 +232,7 @@ export default function ChatWorkspace() {
 
                     {message.createdAt && (
                       <time dateTime={message.createdAt}>
-                        {message.createdAt}
+                        {formatMessageTime(message.createdAt)}
                       </time>
                     )}
                   </li>
