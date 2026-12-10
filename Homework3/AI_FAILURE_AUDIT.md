@@ -261,3 +261,32 @@ using the real Firebase project on localhost.
 
 Verify browser popup permissions before diagnosing
 Firebase configuration or authentication code.
+
+## Step 5 - Firebase Admin Verification
+
+### Observed Error
+
+Firebase Console initially displayed:
+Service account failed to load.
+
+The service account appeared after the console
+finished loading.
+
+### Correction
+
+Use the existing Firebase Admin service account.
+Store its JSON credentials outside the repository.
+
+### Verification
+
+- Firebase Admin SDK initialized successfully.
+- Firebase project: lab5-homework3.
+- Real Google ID token returned HTTP 200.
+- Verified user claims were returned by Express.
+- Missing and invalid tokens returned HTTP 401.
+- Automated security tests passed.
+
+### Security
+
+Never commit service-account JSON files,
+private keys, or Firebase ID tokens.
