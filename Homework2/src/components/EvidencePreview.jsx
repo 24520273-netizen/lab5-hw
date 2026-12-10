@@ -1,4 +1,4 @@
-﻿import { useMemo } from 'react'
+import { useMemo } from 'react'
 import { useAppState, useAppDispatch } from '../context/useAppContext.js'
 import { selectEvidenceView } from '../context/selectors.js'
 
@@ -41,7 +41,7 @@ export default function EvidencePreview() {
   return (
     <section className="preview-panel" aria-labelledby="preview-title">
       <h2 id="preview-title">Evidence Preview</h2>
-      <p>Evidence API integration is scheduled for Step 4.</p>
+      <p>Synthetic demo data; not verified tournament or official ban evidence.</p>
 
       <div className="evidence-filters">
         <label>

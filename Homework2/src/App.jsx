@@ -1,6 +1,7 @@
-﻿import { detectWebMcpSupport } from './agent/webmcpCompatibility.js'
+import { detectWebMcpSupport } from './agent/webmcpCompatibility.js'
 import AppProvider from './context/AppProvider.jsx'
 import EvidencePreview from './components/EvidencePreview.jsx'
+import EvidenceLoader from './components/EvidenceLoader.jsx'
 import './App.css'
 
 function AppContent() {
@@ -27,6 +28,7 @@ function AppContent() {
           </p>
         </section>
 
+        <EvidenceLoader />
         <EvidencePreview />
 
         <p className="footnote">

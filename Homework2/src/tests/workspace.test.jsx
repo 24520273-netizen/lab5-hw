@@ -1,5 +1,5 @@
-﻿import { afterEach, describe, expect, it } from 'vitest'
-import { cleanup, render, screen } from '@testing-library/react'
+import { afterEach, describe, expect, it } from 'vitest'
+import { cleanup, render, screen, within } from '@testing-library/react'
 import '@testing-library/jest-dom/vitest'
 import App from '../App.jsx'
 
@@ -20,7 +20,7 @@ describe('Homework 2 application shell', () => {
   it('shows a fallback when WebMCP is unavailable', () => {
     render(<App />)
 
-    expect(screen.getByRole('status'))
+    expect(within(screen.getByRole('region', { name: 'Browser compatibility' })).getByRole('status'))
       .toHaveTextContent('Human interface remains available.')
   })
 })

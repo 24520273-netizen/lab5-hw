@@ -1,4 +1,4 @@
-﻿# Homework 2 - Code Contract
+# Homework 2 - Code Contract
 
 Project: UIT-S3T Evidence Telemetry System
 
@@ -12,10 +12,10 @@ because they appear in this document.
 | React architecture | Pure appReducer, useReducer, split state and dispatch contexts. Test purity and immutable updates in Step 03. |
 | Derived state | Compute filters and pagination from current data, not redundant effects. Test in Step 03. |
 | Fetch lifecycle | Use AbortController and cleanup. Test cancellation and unmount in Step 04. |
-| Evidence records | Stable reel IDs, player, stage, FPS, vertical recoil, sync offset, handcam times, ban events and source metadata. Implement in Step 04. |
-| Evidence source integrity | Label synthetic and verified data separately. Never claim demo records are real cheating evidence. Test in Step 04. |
-| API GET /api/v2/reels | Return a collection with stable IDs, source labels and optional pagination. Supertest in Step 04. |
-| API GET /api/v2/reels/:id/telemetry | Return telemetry details or documented 400/404 responses. Test in Step 04. |
+| Evidence records | Stable reel IDs, player, stage, FPS, vertical recoil, sync offset, handcam times, ban events and source metadata. Implemented with synthetic fixtures in Step 04. |
+| Evidence source integrity | Label synthetic and verified data separately. Never claim demo records are real cheating evidence. Verified with API tests in Step 04. |
+| API GET /api/v2/reels | Return a collection with stable IDs, source labels and optional pagination. Verified with Supertest in Step 04. |
+| API GET /api/v2/reels/:id/telemetry | Return telemetry details or documented 400/404 responses. Verified with API tests in Step 04. |
 | WebMCP registration | Register three imperative tools using document.modelContext.registerTool. Test exact names and one registration per lifecycle in Step 05. |
 | Browser compatibility | Do not register through removed navigator.modelContext. Unsupported browsers retain a working human interface. Step 05. |
 | Lifecycle cleanup | Pass AbortController.signal to registerTool, abort during cleanup. Verify unmount and React StrictMode. Step 05. |

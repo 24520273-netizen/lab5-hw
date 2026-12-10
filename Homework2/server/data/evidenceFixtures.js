@@ -1,0 +1,57 @@
+﻿const records = [
+  {
+    _id: '66f000000000000000000001',
+    player: 'Himass',
+    tournamentStage: 'Final',
+    fps: 60,
+    verticalRecoilDeg: 14.2,
+    syncOffsetMs: 12,
+    frameDeltaMs: 16.67,
+    handcamTimestamp: '2026-01-15T12:00:00.000Z',
+    banLogTimestamp: '2026-01-15T12:00:02.500Z',
+  },
+  {
+    _id: '66f000000000000000000002',
+    player: 'TanVuu',
+    tournamentStage: 'Final',
+    fps: 59,
+    verticalRecoilDeg: 15.1,
+    syncOffsetMs: 29,
+    frameDeltaMs: 16.95,
+    handcamTimestamp: '2026-01-15T13:00:00.000Z',
+    banLogTimestamp: '2026-01-15T13:00:03.000Z',
+  },
+  {
+    _id: '66f000000000000000000003',
+    player: 'Himass',
+    tournamentStage: 'Semi-final',
+    fps: 56,
+    verticalRecoilDeg: 16.4,
+    syncOffsetMs: 75,
+    frameDeltaMs: 17.86,
+    handcamTimestamp: '2026-01-16T12:00:00.000Z',
+    banLogTimestamp: '2026-01-16T12:00:05.000Z',
+  },
+  {
+    _id: '66f000000000000000000004',
+    player: 'TanVuu',
+    tournamentStage: 'Group',
+    fps: 52,
+    verticalRecoilDeg: 17.8,
+    syncOffsetMs: 115,
+    frameDeltaMs: 19.23,
+    handcamTimestamp: '2026-01-17T12:00:00.000Z',
+    banLogTimestamp: '2026-01-17T12:00:06.000Z',
+  },
+]
+
+export const evidenceFixtures = records.map(record => ({
+  ...record,
+  title: `Synthetic Evidence - ${record.player} - ${record.tournamentStage}`,
+  source: {
+    kind: 'synthetic',
+    verified: false,
+    label: 'Illustrative teaching fixture; not verified match evidence.',
+    reference: null,
+  },
+}))

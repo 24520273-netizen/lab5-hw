@@ -7,7 +7,7 @@ Statuses: Done, In progress, Not started.
 | 01 | Workspace setup | React, Vite, Vitest, browser compatibility detection | Done | chore: initialize agentic web workspace |
 | 02 | Engineering contracts | Project rules, contracts, decomposition and audit | Done | docs: define webmcp contracts and project rules |
 | 03 | State architecture | Pure reducer, split contexts, application shell | Not started | feat: implement split context architecture |
-| 04 | Evidence data and API | Telemetry and timeline services, synthetic source labels | Not started | feat: add evidence data and api services |
+| 04 | Evidence data and API | Telemetry and timeline services, synthetic source labels | Done | feat: add evidence data and api services |
 | 05 | WebMCP registration | Three tools, compatibility guard, lifecycle cleanup | Not started | feat: implement webmcp registration lifecycle |
 | 06 | Telemetry tool | Read-only schema, execution and error tests | Not started | feat: add telemetry query tool |
 | 07 | Timeline and rate limiting | Ban/handcam comparison, 100 requests per minute | Not started | feat: add timeline comparison and rate limiting |
