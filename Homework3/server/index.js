@@ -10,10 +10,13 @@ import { connectDatabase } from './db.js'
 const port = Number(process.env.PORT || 3001)
 
 async function startServer() {
+  console.log('[startup] Firebase Admin')
   initializeFirebaseAdmin()
 
+  console.log('[startup] MongoDB Atlas')
   const connection = await connectDatabase()
 
+  console.log('[startup] Pusher Client')
   const pusher = createPusherClient()
 
   startMessageChangeStream({
