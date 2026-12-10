@@ -1,0 +1,44 @@
+﻿.app-shell {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.app-content {
+  width: min(100%, 800px);
+}
+
+.eyebrow {
+  color: #67e8f9;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.15;
+}
+
+.description,
+.footnote {
+  color: #cbd5e1;
+  line-height: 1.6;
+}
+
+.status-panel {
+  margin-top: 32px;
+  padding: 24px;
+  border: 1px solid #475569;
+  border-radius: 12px;
+  background: #1e293b;
+}
+
+.status-panel h2 {
+  margin-top: 0;
+}
+
+.footnote {
+  margin-top: 24px;
+}
