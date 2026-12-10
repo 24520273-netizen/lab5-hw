@@ -15,7 +15,7 @@ Statuses: Done, In progress, Not started.
 | 09 | Security verification | Prompt injection, XSS, invalid input and no bypass | Done | test: enforce agent security boundaries |
 | 10 | Dual interface and discovery | Human UI, agent tools, llms.txt and robots.txt | Done | feat: complete dual interface and agent discovery |
 | 11 | Integration and accessibility | Native checks where supported, responsive UI, Lighthouse | Done | test: verify webmcp integration and accessibility |
-| 12 | Final submission | Tests, audit, screenshots, README, Git and documentation | Not started | docs: finalize verification and submission materials |
+| 12 | Final submission | Tests, audit, screenshots, README, Git and documentation | Done | docs: finalize verification and submission materials |
 
 ## Completion Policy
 

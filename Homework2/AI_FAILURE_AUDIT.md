@@ -66,3 +66,65 @@ not an invented test failure.
 Native consent support remains an explicit verification risk.
 
 Additional failures will be added only when actually observed.
+
+## Step 12 - RED and GREEN Verification
+
+### Failure
+
+The initial final-submission test run reported
+four failed tests and one passed test.
+
+Observed problems:
+
+- TEST_EVIDENCE.md was missing.
+- PERFORMANCE_RESULTS.md was missing.
+- AI_FAILURE_AUDIT.md lacked explicit TDD labels.
+- The required-documentation check failed.
+
+### RED
+
+Vitest reported:
+
+- 5 tests executed.
+- 1 test passed.
+- 4 tests failed.
+
+The failing tests demonstrated incomplete
+submission documentation.
+
+### Correction
+
+The corrective procedure is:
+
+1. Create TEST_EVIDENCE.md.
+2. Create PERFORMANCE_RESULTS.md.
+3. Preserve the existing AI failure audit.
+4. Record the observed RED test output.
+5. Re-run documentation readiness tests.
+
+### GREEN
+
+Target: All five submission readiness tests pass.
+
+The GREEN result must be confirmed by a new
+Vitest execution before it is recorded as completed.
+
+### Verification
+
+Run:
+
+npm.cmd test -- src/tests/submissionReadiness.test.js
+
+Then run:
+
+npm.cmd test
+npm.cmd run lint
+npm.cmd run build
+
+Only actual command results may be reported as PASS.
+
+### Prevention
+
+Check required files before final verification.
+Avoid overwriting existing audit records.
+Keep test output and documentation consistent.
