@@ -1,4 +1,5 @@
-﻿import { z } from 'zod'
+import { isAllowedSourceReference } from './appealSecurity.js'
+import { z } from 'zod'
 import { fetchTelemetry } from '../services/evidenceApi.js'
 import { stageAppealPayload } from '../services/appealStage.js'
 
@@ -9,7 +10,7 @@ const inputSchema = z.object({
   verifiedData: z.object({
     summary: z.string().trim().min(1).max(1000),
     sources: z.array(
-      z.string().min(1).max(2048)
+      z.string().min(1).max(2048).refine(isAllowedSourceReference)
     ).max(10),
   }).strict(),
 }).strict()

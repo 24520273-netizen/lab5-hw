@@ -1,3 +1,4 @@
+import SafeUntrustedText from './SafeUntrustedText.jsx'
 import { useMemo } from 'react'
 import { useAppState, useAppDispatch } from '../context/useAppContext.js'
 import { selectEvidenceView } from '../context/selectors.js'
@@ -89,7 +90,7 @@ export default function EvidencePreview() {
         <ul className="evidence-list">
           {view.items.map(reel => (
             <li key={reel._id} className="evidence-item">
-              <strong>{reel.title}</strong>
+              <strong><SafeUntrustedText text={reel.title} /></strong>
               <span>
                 {reel.player} / {reel.tournamentStage}
               </span>
