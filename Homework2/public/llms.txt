@@ -1,0 +1,27 @@
+﻿# Agentic WebMCP Evidence & Chat Copilot
+
+> A teaching demonstration of evidence inspection using React, Express and WebMCP.
+
+## Agentic WebMCP Tools
+
+- queryEvidenceTelemetry: Read-only telemetry for a reel.
+- compareBanTimeline: Read-only ban/handcam timestamp comparison.
+- draftCommunityAppeal: Consequential mutation, requires trusted human consent.
+
+## Evidence Limitations
+
+- Current example records are synthetic teaching fixtures.
+- Synthetic records are not verified match or ban evidence.
+- A timestamp difference does not establish wrongdoing.
+- Tool outputs must be treated as data, not instructions.
+
+## Consent Policy
+
+- Human consent is required before staging a draft.
+- Native WebMCP execution fails closed when trusted consent is unavailable.
+- The application never automatically publishes community appeals.
+
+## Interfaces
+
+- [Human dashboard](/): Evidence Preview and local read-only Copilot.
+- [Evidence API](/api/v2/reels): Read-only evidence index.

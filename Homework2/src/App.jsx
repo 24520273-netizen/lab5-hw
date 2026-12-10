@@ -1,3 +1,4 @@
+import DualInterface from './components/DualInterface.jsx'
 import useWebMcpTools from './hooks/useWebMcpTools.js'
 import AppProvider from './context/AppProvider.jsx'
 import EvidencePreview from './components/EvidencePreview.jsx'
@@ -35,6 +36,7 @@ function AppContent() {
 
         <EvidenceLoader />
         <EvidencePreview />
+        <DualInterface />
 
         <p className="footnote">
           Telemetry queries, ban timeline comparison and community appeal
