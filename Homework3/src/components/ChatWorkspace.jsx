@@ -1,8 +1,13 @@
-﻿import AuthPanel from './AuthPanel.jsx'
+import { useEffect, useRef, useState } from 'react'
+import AuthPanel from './AuthPanel.jsx'
 import {
   useAppState,
   useAppDispatch,
 } from '../context/AppContexts.js'
+import {
+  getRoomMessages,
+  sendRoomMessage,
+} from '../services/chatApiService.js'
 
 const ROOMS = [
   {
@@ -23,18 +28,125 @@ export default function ChatWorkspace() {
   const state = useAppState()
   const dispatch = useAppDispatch()
 
+  const [draft, setDraft] = useState('')
+  const [isSending, setIsSending] = useState(false)
+  const [chatError, setChatError] = useState(null)
+
+  const roomId = state.activeRoom
+  const activeRoomRef = useRef(roomId)
+
+  useEffect(() => {
+    activeRoomRef.current = roomId
+  }, [roomId])
+
+  const signedInUserId = state.authUser?.uid
+
   const activeRoom = ROOMS.find(
-    (room) => room.id === state.activeRoom
+    (room) => room.id === roomId
   )
 
-  const messages =
-    state.messagesByRoom[state.activeRoom] ?? []
+  const messages = state.messagesByRoom[roomId] ?? []
 
-  function handleRoomChange(roomId) {
+  useEffect(() => {
+    if (!signedInUserId) {
+      return undefined
+    }
+
+    const controller = new AbortController()
+
+    getRoomMessages(roomId, {
+      signal: controller.signal,
+    })
+      .then((roomMessages) => {
+        if (controller.signal.aborted) {
+          return
+        }
+
+        dispatch({
+          type: 'SET_ROOM_MESSAGES',
+          roomId,
+          messages: roomMessages,
+        })
+      })
+      .catch((error) => {
+        if (
+          controller.signal.aborted ||
+          error?.name === 'AbortError'
+        ) {
+          return
+        }
+
+        setChatError(
+          error instanceof Error
+            ? error.message
+            : 'Failed to load messages'
+        )
+      })
+
+    return () => {
+      controller.abort()
+    }
+  }, [roomId, signedInUserId, dispatch])
+
+  function handleRoomChange(nextRoomId) {
+    if (nextRoomId === roomId) return
+
+    setDraft('')
+    setChatError(null)
+
     dispatch({
       type: 'SET_ACTIVE_ROOM',
-      roomId,
+      roomId: nextRoomId,
     })
+  }
+
+  async function handleSendMessage(event) {
+    event.preventDefault()
+
+    const text = draft.trim()
+
+    if (
+      !signedInUserId ||
+      isSending ||
+      text.length === 0 ||
+      text.length > 2000
+    ) {
+      return
+    }
+
+    const sendingRoomId = roomId
+
+    setIsSending(true)
+    setChatError(null)
+
+    try {
+      const message = await sendRoomMessage(
+        sendingRoomId,
+        text
+      )
+
+      dispatch({
+        type: 'APPEND_MESSAGE',
+        roomId: sendingRoomId,
+        message,
+      })
+
+      if (activeRoomRef.current === sendingRoomId) {
+        setDraft((current) =>
+          current.trim() === text ? '' : current
+        )
+      }
+    } catch (error) {
+      if (activeRoomRef.current === sendingRoomId) {
+        setChatError(
+          error instanceof Error
+            ? error.message
+            : 'Failed to send message'
+        )
+      }
+    } finally {
+      setIsSending(false)
+    }
   }
 
   return (
@@ -46,9 +158,7 @@ export default function ChatWorkspace() {
 
         <h1>Homework 3 - Real-Time Chat</h1>
 
-        <p>
-          A multi-room discussion workspace.
-        </p>
+        <p>A multi-room discussion workspace.</p>
       </header>
 
       <div className="chat-auth-container">
@@ -65,13 +175,11 @@ export default function ChatWorkspace() {
                 key={room.id}
                 type="button"
                 className={
-                  state.activeRoom === room.id
+                  roomId === room.id
                     ? 'room-button active'
                     : 'room-button'
                 }
-                aria-pressed={
-                  state.activeRoom === room.id
-                }
+                aria-pressed={roomId === room.id}
                 onClick={() =>
                   handleRoomChange(room.id)
                 }
@@ -133,10 +241,49 @@ export default function ChatWorkspace() {
           </section>
 
           <footer className="chat-footer">
-            <p>
-              Real-time messaging
-              will be enabled in later steps.
-            </p>
+            <form
+              className="chat-composer"
+              onSubmit={handleSendMessage}
+            >
+              <label htmlFor="chat-message-input">
+                Message
+              </label>
+
+              <textarea
+                id="chat-message-input"
+                name="message"
+                value={draft}
+                onChange={(event) =>
+                  setDraft(event.target.value)
+                }
+                maxLength={2000}
+                rows={3}
+                placeholder={
+                  signedInUserId
+                    ? 'Write a message...'
+                    : 'Sign in to send messages'
+                }
+                disabled={!signedInUserId || isSending}
+              />
+
+              <button
+                type="submit"
+                disabled={
+                  !signedInUserId ||
+                  isSending ||
+                  draft.trim().length === 0
+                }
+              >
+                {isSending ? 'Sending...' : 'Send Message'}
+              </button>
+            </form>
+
+            {chatError && (
+              <p className="auth-error" role="alert">
+                {chatError}
+              </p>
+            )}
+
             <p className="chat-disclaimer">
               Community discussions are unverified
               user-generated content.
