@@ -20,7 +20,7 @@ because they appear in this document.
 | Browser compatibility | Do not register through removed navigator.modelContext. Unsupported browsers retain a working human interface. Step 05. |
 | Lifecycle cleanup | Pass AbortController.signal to registerTool, abort during cleanup. Verify unmount and React StrictMode. Step 05. |
 | Tool execution | Current interface uses execute(input, { signal }). Forward execution cancellation where relevant. Step 05. |
-| queryEvidenceTelemetry | Read-only tool with reelId input and fetchTelemetry(reelId). Report FPS, recoil, sync offset and available frame deltas. Step 06. |
+| queryEvidenceTelemetry | Read-only tool with reelId input and fetchTelemetry(reelId). Report FPS, recoil, sync offset and available frame deltas. Implemented and tested in Step 06. |
 | compareBanTimeline | Read-only tool with reelId input and queryBanLog(reelId). Compare official and handcam timestamps when available; report uncertainty. Step 07. |
 | Read-only annotations | Set annotations.readOnlyHint = true for telemetry and timeline tools. Verify tool definitions and absence of mutations. |
 | Read-only rate limit | Enforce 100 requests per minute with a documented identity/scope and HTTP 429 when exceeded. Test boundaries in Step 07. |

@@ -1,4 +1,5 @@
-﻿const reelIdSchema = {
+import { executeTelemetryQuery } from './telemetryTool.js'
+const reelIdSchema = {
   type: 'string',
   pattern: '^[0-9a-fA-F]{24}$',
   description: '24-character hexadecimal evidence reel ID',
@@ -67,7 +68,7 @@ export function createWebMcpTools() {
         readOnlyHint: true,
         untrustedContentHint: true,
       },
-      execute: pendingExecution('queryEvidenceTelemetry'),
+      execute: executeTelemetryQuery,
     },
     {
       name: 'compareBanTimeline',
