@@ -1,3 +1,4 @@
+import { executeTimelineComparison } from './timelineTool.js'
 import { executeTelemetryQuery } from './telemetryTool.js'
 const reelIdSchema = {
   type: 'string',
@@ -78,7 +79,7 @@ export function createWebMcpTools() {
         readOnlyHint: true,
         untrustedContentHint: true,
       },
-      execute: pendingExecution('compareBanTimeline'),
+      execute: executeTimelineComparison,
     },
     {
       name: 'draftCommunityAppeal',

@@ -1,4 +1,5 @@
-﻿import { Router } from 'express'
+import { readOnlyLimiter } from '../middleware/readOnlyLimiter.js'
+import { Router } from 'express'
 import {
   listEvidence,
   fetchTelemetry,
@@ -45,11 +46,11 @@ function sendRecord(req, res, query, key) {
   return res.status(200).json({ [key]: result })
 }
 
-router.get('/:id/telemetry', (req, res) =>
+router.get('/:id/telemetry', readOnlyLimiter, (req, res) =>
   sendRecord(req, res, fetchTelemetry, 'telemetry')
 )
 
-router.get('/:id/timeline', (req, res) =>
+router.get('/:id/timeline', readOnlyLimiter, (req, res) =>
   sendRecord(req, res, queryBanLog, 'timeline')
 )
 
