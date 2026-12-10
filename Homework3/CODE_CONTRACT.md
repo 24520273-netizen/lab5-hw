@@ -390,9 +390,20 @@ Production must verify:
 - WebSocket lifecycle.
 - Lighthouse Accessibility >= 95.
 
-Production URLs and scores remain unverified
-until actual live testing.
+Production verification completed on December 10, 2026.
 
+Frontend: https://lab5-hw.vercel.app
+Backend: https://homework3-api.onrender.com
+
+User-confirmed production checks:
+- Google Sign-In worked.
+- MongoDB message persistence worked.
+- Pusher real-time messaging worked across browser tabs.
+- Mobile room drawer worked.
+
+Lighthouse Accessibility: 100/100 in the
+previously recorded audit. A separate production
+Lighthouse measurement is not recorded here.
 ## 14. Quality Gates
 
 - Tests written before implementation.
