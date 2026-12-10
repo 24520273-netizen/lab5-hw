@@ -1,11 +1,18 @@
-import { detectWebMcpSupport } from './agent/webmcpCompatibility.js'
+import useWebMcpTools from './hooks/useWebMcpTools.js'
 import AppProvider from './context/AppProvider.jsx'
 import EvidencePreview from './components/EvidencePreview.jsx'
 import EvidenceLoader from './components/EvidenceLoader.jsx'
 import './App.css'
 
 function AppContent() {
-  const webmcp = detectWebMcpSupport()
+  const webmcpStatus = useWebMcpTools()
+
+  const messages = {
+    registered: '3 WebMCP tool contracts registered. Execution is pending Steps 6-8.',
+    registering: 'Registering WebMCP tool contracts...',
+    unavailable: 'WebMCP is not available in this browser. Human interface remains available.',
+    error: 'WebMCP registration failed. Human interface remains available.',
+  }
 
   return (
     <main className="app-shell">
@@ -22,9 +29,7 @@ function AppContent() {
           <h2>WebMCP Compatibility</h2>
 
           <p role="status">
-            {webmcp.available
-              ? 'WebMCP registration API is available.'
-              : 'WebMCP is not available in this browser. Human interface remains available.'}
+            {messages[webmcpStatus]}
           </p>
         </section>
 
